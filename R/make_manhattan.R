@@ -14,7 +14,15 @@
 #'
 #' @examples
 #' # example
-make_manhattan <- function(df, chrom.col, pos.col, pval.col, pval.in.log = F, bonf.cutoff, smoothing.cutoff, highlight.df = NULL){
+make_manhattan <- function(df,
+                           chrom.col,
+                           pos.col,
+                           pval.col,
+                           pval.in.log = F,
+                           bonf.cutoff,
+                           smoothing.cutoff,
+                           highlight.df = NULL,
+                           chrom.size.table = NULL) {
   # format input
   gwas.dat <- df %>%
     select(all_of(c(chrom.col, pos.col, pval.col))) %>%

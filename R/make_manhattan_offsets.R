@@ -1,6 +1,6 @@
 #' Make table of offsets for plotting manhattans
 #'
-#' @param df dataframe of gwas results with minimally chromosome and position columns
+#' @param df dataframe of gwas results with chromosome and position columns
 #' @param chrom.col character - name of chromosome column
 #' @param pos.col character - name of position column
 #'
@@ -9,14 +9,32 @@
 #'
 #' @examples
 #' # example
-make_manhattan_offsets <- function(df, chrom.col, pos.col){
+make_manhattan_offsets <- function(df, chrom.col, pos.col, chrom.size.table = NULL){
   df.sub <- df %>%
     select(one_of(chrom.col, pos.col)) %>%
     setNames(c("chrom.col", "pos.col"))
 
-  offset.table <- df.sub %>%
-    group_by(.data$chrom.col) %>%
-    mutate(max.pos = max(.data$pos.col)) %>%
+  if(!is.null(chrom.size.table)){
+    # format chrom.size.table
+    df.chroms <- unique(df.sub$chrom.col)
+    chrom.size.table <- chrom.size.table %>%
+      setNames(c("chrom.col", "max.pos")) %>%
+      filter(chrom.col %in% df.chroms)
+
+    # check the chrom.size.table has all the chromosomes
+    if(!all(unique(df.sub$chrom.col) %in% chrom.size.table$chrom.col)){
+      stop("All chromosomes in gwas results not found in chrom.size.table.")
+    }
+    # set max chrom length as max in df
+    offset.table <- df.sub %>%
+      left_join(chrom.size.table, by = "chrom.col")
+  } else {
+    offset.table <- df.sub %>%
+      group_by(.data$chrom.col) %>%
+      mutate(max.pos = max(.data$pos.col))
+  }
+
+  offset.table <- offset.table %>%
     select(-"pos.col") %>%
     distinct() %>%
     arrange(.data$chrom.col) %>%
