@@ -7,6 +7,7 @@
 #' @export
 #'
 #' @examples
+#' # example
 ritecsv <- function(...,row.names=FALSE){
   utils::write.csv(..., row.names = row.names)
 }

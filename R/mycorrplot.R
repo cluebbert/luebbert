@@ -16,6 +16,7 @@
 #' @export
 #'
 #' @examples
+#' # example
 mycorrplot <- function(dat,
                        use = "pairwise.complete",
                        axis.text.size = 1,

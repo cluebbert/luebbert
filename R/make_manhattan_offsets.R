@@ -8,6 +8,7 @@
 #' @export
 #'
 #' @examples
+#' # example
 make_manhattan_offsets <- function(df, chrom.col, pos.col){
   df.sub <- df %>%
     select(one_of(chrom.col, pos.col)) %>%

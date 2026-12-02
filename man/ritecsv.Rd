@@ -17,3 +17,6 @@ saves csv with no rownames by default
 \description{
 write.csv with row.names = F as default
 }
+\examples{
+# example
+}

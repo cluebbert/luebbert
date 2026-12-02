@@ -19,3 +19,6 @@ table of offsets to add for each chromosome to get genome in continuous line
 \description{
 Make table of offsets for plotting manhattans
 }
+\examples{
+# example
+}

@@ -11,11 +11,12 @@ get.varcomps(model.object)
 }
 \value{
 a data.frame of percent variance attributable to each model term
+two columns, \code{m.grp} for name of model term and \code{pct.var} giving percent of total variance
 }
 \description{
 get variance components
 }
 \examples{
-fm1 <- lme4::lmer(Reaction ~ Days + (Days | Subject), lme4::sleepstudy)
+fm1 <- lme4::lmer(Reaction ~ Days + (1 | Subject), lme4::sleepstudy)
 get.varcomps(fm1)
 }

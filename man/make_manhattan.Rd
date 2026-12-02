@@ -38,3 +38,6 @@ manhattan plot
 \description{
 Make a manhattan plot from table of gwas results
 }
+\examples{
+# example
+}

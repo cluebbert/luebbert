@@ -41,3 +41,6 @@ prints visualization of correlation plot
 \description{
 Make visuzlization of correlation matrix
 }
+\examples{
+# example
+}
