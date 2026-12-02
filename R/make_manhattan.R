@@ -8,8 +8,11 @@
 #' @param bonf.cutoff significance cutoff
 #' @param smoothing.cutoff minimum pvalue to plot to reduce size of plot
 #' @param highlight.df optional - dataframe in same format as input that has snps to highlight
+#' @param chrom.size.table dataframe, optional, first column is chromosomes and second is the maximum
+#' chromosome size for the reference. this will ensure that even you have subset your gwas results
+#' the plotted size of the real chromosomes will be accurate.
 #'
-#' @return manhattan plot
+#' @return ggplot of manhattan plot
 #' @export
 #'
 #' @examples

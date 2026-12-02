@@ -3,6 +3,9 @@
 #' @param df dataframe of gwas results with chromosome and position columns
 #' @param chrom.col character - name of chromosome column
 #' @param pos.col character - name of position column
+#' @param chrom.size.table dataframe, optional, first column is chromosomes and second is the maximum
+#' chromosome size for the reference. this will ensure that even you have subset your gwas results
+#' the plotted size of the real chromosomes will be accurate.
 #'
 #' @return table of offsets to add for each chromosome to get genome in continuous line
 #' @export
