@@ -43,7 +43,7 @@ make_manhattan <- function(df,
       mutate(logpval = .data$pval)
   }
 
-  offset.table <- make_manhattan_offsets(gwas.dat, "chromosome", "physical.pos")
+  offset.table <- make_manhattan_offsets(gwas.dat, "chromosome", "physical.pos", chrom.size.table)
 
   # cutoff yaxis here
   # smoothing_cutoff <- 4
