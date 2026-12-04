@@ -6,11 +6,14 @@
 #' @param pval.col character - name of pvalue column
 #' @param pval.in.log boolean - is pvalue column log10 or not
 #' @param bonf.cutoff significance cutoff
+#' @param bonf.line.color color to make bonf cutoff line
 #' @param smoothing.cutoff optional - minimum pvalue to plot to reduce size of plot
+#' @param chrom.colors vector of two colors, will alternate point colors to indicate different chromosomes
 #' @param highlight.df optional - dataframe in same format as input that has snps to highlight
 #' @param chrom.size.table dataframe, optional, first column is chromosomes and second is the maximum
 #' chromosome size for the reference. this will ensure that even you have subset your gwas results
 #' the plotted size of the real chromosomes will be accurate.
+#'
 #'
 #' @return ggplot of manhattan plot
 #' @export
@@ -22,8 +25,10 @@ make_manhattan <- function(df,
                            pos.col,
                            pval.col,
                            pval.in.log = F,
-                           bonf.cutoff,
+                           bonf.cutoff = NULL,
+                           bonf.line.color = "red",
                            smoothing.cutoff = NULL,
+                           chrom.colors = c("gray38", "gray61"),
                            highlight.df = NULL,
                            chrom.size.table = NULL) {
   # format input
@@ -77,11 +82,7 @@ make_manhattan <- function(df,
   p <-
     ggplot(plot.df, aes(x = .data$x.value, y = .data$logpval)) +
     geom_point(aes(color = .data$pt.color)) +
-    geom_hline(yintercept = bonf.cutoff,
-               linetype = "dashed",
-               color = "red",
-               size = 1.5) +
-    scale_color_manual(values = c("gray38", "gray61")) +
+    scale_color_manual(values = chrom.colors) +
     theme_bw() +
     scale_x_continuous(name = "Chromosome",
                        breaks = xbreaks,
@@ -94,6 +95,16 @@ make_manhattan <- function(df,
           panel.grid.major.x = element_blank()) +
     labs(y = logobj)
 
+
+  # add bonferonni lines
+  if(!is.null(bonf.cutoff)){
+
+    p <- p +
+      geom_hline(yintercept = bonf.cutoff,
+                 linetype = "dashed",
+                 color = bonf.line.color,
+                 size = 1.5)
+  }
 
   return(list(plot = p, table = plot.df))
 }
