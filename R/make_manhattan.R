@@ -103,7 +103,7 @@ make_manhattan <- function(df,
       geom_hline(yintercept = bonf.cutoff,
                  linetype = "dashed",
                  color = bonf.line.color,
-                 size = 1.5)
+                 linewidth = 1.5)
   }
 
   return(list(plot = p, table = plot.df))
