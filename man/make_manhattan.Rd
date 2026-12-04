@@ -10,9 +10,12 @@ make_manhattan(
   pos.col,
   pval.col,
   pval.in.log = F,
-  bonf.cutoff,
-  smoothing.cutoff,
-  highlight.df = NULL
+  bonf.cutoff = NULL,
+  bonf.line.color = "red",
+  smoothing.cutoff = NULL,
+  chrom.colors = c("gray38", "gray61"),
+  highlight.df = NULL,
+  chrom.size.table = NULL
 )
 }
 \arguments{
@@ -28,12 +31,20 @@ make_manhattan(
 
 \item{bonf.cutoff}{significance cutoff}
 
-\item{smoothing.cutoff}{minimum pvalue to plot to reduce size of plot}
+\item{bonf.line.color}{color to make bonf cutoff line}
+
+\item{smoothing.cutoff}{optional - minimum pvalue to plot to reduce size of plot}
+
+\item{chrom.colors}{vector of two colors, will alternate point colors to indicate different chromosomes}
 
 \item{highlight.df}{optional - dataframe in same format as input that has snps to highlight}
+
+\item{chrom.size.table}{dataframe, optional, first column is chromosomes and second is the maximum
+chromosome size for the reference. this will ensure that even you have subset your gwas results
+the plotted size of the real chromosomes will be accurate.}
 }
 \value{
-manhattan plot
+ggplot of manhattan plot
 }
 \description{
 Make a manhattan plot from table of gwas results
