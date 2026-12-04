@@ -6,7 +6,7 @@
 #' @param pval.col character - name of pvalue column
 #' @param pval.in.log boolean - is pvalue column log10 or not
 #' @param bonf.cutoff significance cutoff
-#' @param smoothing.cutoff minimum pvalue to plot to reduce size of plot
+#' @param smoothing.cutoff optional - minimum pvalue to plot to reduce size of plot
 #' @param highlight.df optional - dataframe in same format as input that has snps to highlight
 #' @param chrom.size.table dataframe, optional, first column is chromosomes and second is the maximum
 #' chromosome size for the reference. this will ensure that even you have subset your gwas results
@@ -23,7 +23,7 @@ make_manhattan <- function(df,
                            pval.col,
                            pval.in.log = F,
                            bonf.cutoff,
-                           smoothing.cutoff,
+                           smoothing.cutoff = NULL,
                            highlight.df = NULL,
                            chrom.size.table = NULL) {
   # format input
@@ -47,11 +47,15 @@ make_manhattan <- function(df,
 
   # cutoff yaxis here
   # smoothing_cutoff <- 4
+  if(!is.null(smoothing.cutoff)){
+    gwas.dat <- gwas.dat %>%
+      filter(.data$logpval > smoothing.cutoff)
+  }
+
 
   # offset xaxis values and add alternating color indicator
   plot.df <- left_join(gwas.dat, offset.table,
                        by = "chromosome") %>%
-    filter(.data$logpval > smoothing.cutoff) %>%
     # mutate(x.value = (physical.pos - 1e4) + (offset - 1e4)) %>%
     mutate(x.value = .data$physical.pos + .data$offset) %>%
     arrange(.data$x.value) %>%
