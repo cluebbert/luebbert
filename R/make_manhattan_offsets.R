@@ -47,7 +47,13 @@ make_manhattan_offsets <- function(df, chrom.col, pos.col, chrom.size.table = NU
     mutate(lag_max = case_when(is.na(.data$lag_max) ~ 0,
                                TRUE ~ as.numeric(.data$lag_max))) %>%
     mutate(offset = cumsum(.data$lag_max)) %>%
-    select(-"max.pos", -"lag_max")
+    # get chromosome center
+    mutate(lag.offset = dplyr::lead(offset)) %>%
+    mutate(lag.offset = case_when(is.na(lag.offset) ~ max.pos + offset,
+                                  TRUE ~ lag.offset)) %>%
+    rowwise() %>%
+    mutate(chrom.center = median(c(offset, lag.offset))) %>%
+    select(-"max.pos", -"lag_max", -"lag.offset")
 
   names(offset.table)[1] <- "chromosome"
 
