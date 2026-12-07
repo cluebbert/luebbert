@@ -14,6 +14,7 @@
 #' # example
 make_manhattan_offsets <- function(df, chrom.col, pos.col, chrom.size.table = NULL){
   df.sub <- df %>%
+    ungroup() %>%
     select(one_of(chrom.col, pos.col)) %>%
     setNames(c("chrom.col", "pos.col"))
 
